@@ -7,7 +7,8 @@ int main(int argc, char *argv[])
 {
     Time_Param tp;
     char *str_time;
-    Get_Time(&tp);
+	bool flag_time_get = Get_Time(&tp);
+    printf("time get: %d\n", flag_time_get);
     str_time = Time_String(tp);
     printf("%s\n", str_time);
     free(str_time);

@@ -7,7 +7,7 @@
 bool Get_Time(Time_Param *tp)
 {
     int clock_func_res = clock_gettime(CLOCK_REALTIME, &tp->ts);
-    return clock_func_res == -1;
+    return clock_func_res == 0;
 }
 
 double Time_Difference_Second(Time_Param t1, Time_Param t2)
@@ -29,8 +29,8 @@ char *Time_String(Time_Param tp)
     ns = (tp.ts.tv_nsec%10)*100;
     ctime_r(&tp.ts.tv_sec, str_pre);
     len_pre = strlen(str_pre);
-    str_pre[len_pre] = '\0';
-    sprintf("%s - %3d ms | %3d us | %3d ns", str_pre, ms, us, ns);
+    str_pre[len_pre-1] = '\0';
+    sprintf(str_general, "%s - %3ld ms | %3ld us | %3lu ns", str_pre, ms, us, ns);
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);
     return str_general;
