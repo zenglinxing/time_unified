@@ -66,7 +66,7 @@ write_basic_package_version_file(
     COMPATIBILITY SameMajorVersion)
 configure_package_config_file(
     ${PROJECT_SOURCE_DIR}/${PROJECT_NAME}Config.cmake.in
-    ${PROJECT_SOURCE_DIR}/${PROJECT_NAME}Config.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
     INSTALL_DESTINATION lib/cmake/time_unified
     PATH_VARS INCLUDE_DIRS LIBRARIES LIB_DIR
     INSTALL_PREFIX ${CMAKE_INSTALL_PREFIX}
