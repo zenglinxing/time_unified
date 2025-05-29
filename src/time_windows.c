@@ -3,6 +3,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<errno.h>
+#include<time.h>
 #include<windows.h>
 
 static char *Month[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
@@ -23,6 +25,46 @@ bool Get_Time(Time_Param *tp)
     return flag_counter_res;
 }
 
+Time_Detail Get_Time_Detail(Time_Param tp)
+{
+    Time_Detail td;
+    struct tm local_tm;
+    errno_t err_local;
+    err_local = _localtime64_s(&local_tm, &tp.second);
+    td.year = local_tm.tm_year + 1900;
+    td.month = local_tm.tm_mon;
+    td.day = local_tm.tm_mday;
+    td.weekday = local_tm.tm_wday;
+    td.hour = local_tm.tm_hour;
+    td.minute = local_tm.tm_min;
+    td.second = local_tm.tm_sec;
+    td.year_day = local_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
+Time_Detail Get_Time_Detail_UTC(Time_Param tp)
+{
+    Time_Detail td;
+    struct tm utc_tm;
+    errno_t err_utc;
+    err_utc = _gmtime64_s(&utc_tm, &tp.second);
+    td.year = utc_tm.tm_year + 1900;
+    td.month = utc_tm.tm_mon;
+    td.day = utc_tm.tm_mday;
+    td.weekday = utc_tm.tm_wday;
+    td.hour = utc_tm.tm_hour;
+    td.minute = utc_tm.tm_min;
+    td.second = utc_tm.tm_sec;
+    td.year_day = utc_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
 double Time_Difference(Time_Param t1, Time_Param t2)
 {
     double sec, nsec;
@@ -33,20 +75,35 @@ double Time_Difference(Time_Param t1, Time_Param t2)
 
 char *Time_String(Time_Param tp)
 {
-    uint64_t sec_scale = 1e7, filetime_int = tp.second*sec_scale + tp.nanosecond/100;
-    SYSTEMTIME utct, loct; /* utc time, local time */
-    FILETIME filetime={.dwHighDateTime=filetime_int>>32, .dwLowDateTime=filetime_int & 0xffffffff};
-    uint32_t micro_sec, nano_sec;
-    char *str_general=(char*)malloc(100);
-    FileTimeToSystemTime(&filetime, &utct);
-    SystemTimeToTzSpecificLocalTime(NULL, &utct, &loct);
-    micro_sec = (filetime_int/10)%1000;
-    nano_sec = (filetime_int%10)*100;
-    sprintf(str_general, "%s %s %2d %2d:%2d:%2d %d - %3d ms | %3d us | %3d ns",
-            Week[loct.wDayOfWeek-1], Month[loct.wMonth-1], loct.wDay, loct.wHour, loct.wMinute, loct.wSecond, loct.wYear, loct.wMilliseconds,
-            micro_sec, nano_sec);
-    size_t len = strlen(str_general);
-    str_general = realloc(str_general, len+1);
+    Time_Detail td = Get_Time_Detail(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    int flag_string_res;
+    flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
+                                Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                td.millisecond, td.microsecond, td.nanosecond);
+    /*if (flag_string_res == -1){
+        code ...
+    }*/
+    len_general = strlen(str_general);
+    str_general = realloc(str_general, len_general+1);
+    return str_general;
+}
+
+char *Time_String_UTC(Time_Param tp)
+{
+    Time_Detail td = Get_Time_Detail_UTC(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    int flag_string_res;
+    flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
+                                Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                td.millisecond, td.microsecond, td.nanosecond);
+    /*if (flag_string_res == -1){
+        code ...
+    }*/
+    len_general = strlen(str_general);
+    str_general = realloc(str_general, len_general+1);
     return str_general;
 }
 

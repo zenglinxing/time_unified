@@ -6,12 +6,15 @@
 int main(int argc, char *argv[])
 {
     Time_Param tp;
-    char *str_time;
+    char *str_time, *str_time_utc;
 	bool flag_time_get = Get_Time(&tp);
     printf("time get: %d\n", flag_time_get);
-    printf("nsec:\t%llu\n", tp.nanosecond);
+    printf("nsec:\t%d\n", tp.nanosecond);
     str_time = Time_String(tp);
-    printf("%s\n", str_time);
+    printf("Local time:\t%s\n", str_time);
+    str_time_utc = Time_String_UTC(tp);
+    printf("UTC time:\t%s\n", str_time_utc);
     free(str_time);
+    free(str_time_utc);
     return 0;
 }

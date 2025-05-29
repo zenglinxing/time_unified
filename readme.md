@@ -55,7 +55,7 @@ Return `true` if the time is correctly accquired from the system.
 # time difference
 
 ```C
-double Time_Difference_Second(Time_Param tp1, Time_Param tp2);
+double Time_Difference(Time_Param tp1, Time_Param tp2);
 ```
 
 Return the time difference between `tp1` (later) and `tp2` (earlier) in second.
