@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
     }
     flag_tp2 = Get_Time(&tp2);
 
-    double time_diff = Time_Difference_Second(tp2, tp1);
+    double time_diff = Time_Difference(tp2, tp1);
     printf("time difference:\t%f sec\n", time_diff);
     return 0;
 }

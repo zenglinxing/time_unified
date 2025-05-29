@@ -1,37 +1,99 @@
 /* coding: utf-8 */
-#include"time_linux.h"
+#include"time_unified.h"
+#include<time.h>
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
 
+static char *Month[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+static char *Week[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+
 bool Get_Time(Time_Param *tp)
 {
-    int clock_func_res = clock_gettime(CLOCK_REALTIME, &tp->ts);
-    return clock_func_res == 0;
+    uint64_t sec_scale = 1e9;
+    struct timespec ts, ts_counter;
+    int clock_func_res1, clock_func_res2;
+    clock_func_res1 = clock_gettime(CLOCK_REALTIME, &ts);
+    tp->second = ts.tv_sec;
+    tp->nanosecond = ts.tv_nsec;
+    clock_func_res2 = clock_gettime(CLOCK_BOOTTIME, &ts_counter);
+    tp->counter = ts_counter.tv_nsec + ts_counter.tv_sec * sec_scale;
+    return clock_func_res1 == 0 && clock_func_res2 == 0;
 }
 
-double Time_Difference_Second(Time_Param t1, Time_Param t2)
+Time_Detail Get_Time_Detail(Time_Param tp)
+{
+    Time_Detail td;
+    struct tm local_tm;
+    localtime_r((time_t*)&tp.second, &local_tm);
+    td.year = local_tm.tm_year + 1900;
+    td.month = local_tm.tm_mon;
+    td.day = local_tm.tm_mday;
+    td.weekday = local_tm.tm_wday;
+    td.hour = local_tm.tm_hour;
+    td.minute = local_tm.tm_min;
+    td.second = local_tm.tm_sec;
+    td.year_day = local_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
+Time_Detail Get_Time_Detail_UTC(Time_Param tp)
+{
+    Time_Detail td;
+    struct tm utc_tm;
+    gmtime_r((time_t*)&tp.second, &utc_tm);
+    td.year = utc_tm.tm_year + 1900;
+    td.month = utc_tm.tm_mon;
+    td.day = utc_tm.tm_mday;
+    td.weekday = utc_tm.tm_wday;
+    td.hour = utc_tm.tm_hour;
+    td.minute = utc_tm.tm_min;
+    td.second = utc_tm.tm_sec;
+    td.year_day = utc_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
+double Time_Difference(Time_Param t1, Time_Param t2)
 {
     double sec, nsec;
-    sec = t1.ts.tv_sec - t2.ts.tv_sec;
-    nsec = t1.ts.tv_nsec - t2.ts.tv_nsec;
+    sec = t1.second - t2.second;
+    nsec = t1.nanosecond - t2.nanosecond;
     return sec + nsec * 1.e-9;
 }
 
 char *Time_String(Time_Param tp)
 {
-    struct tm tm_info;
-    char str_pre[100], *str_general=(char*)malloc(100);
-    size_t len_pre, len_general;
-    uint64_t ms, us, ns;
-    ms = (tp.ts.tv_nsec/10000)%1000;
-    us = (tp.ts.tv_nsec/10)%1000;
-    ns = (tp.ts.tv_nsec%10)*100;
-    ctime_r(&tp.ts.tv_sec, str_pre);
-    len_pre = strlen(str_pre);
-    str_pre[len_pre-1] = '\0';
-    sprintf(str_general, "%s - %3ld ms | %3ld us | %3lu ns", str_pre, ms, us, ns);
+    Time_Detail td = Get_Time_Detail(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    snprintf(str_general, time_unified_buffer_size, time_unified_time_string_format,
+             Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+             td.millisecond, td.microsecond, td.nanosecond);
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);
     return str_general;
+}
+
+char *Time_String_UTC(Time_Param tp)
+{
+    Time_Detail td = Get_Time_Detail_UTC(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    snprintf(str_general, time_unified_buffer_size, time_unified_time_string_format,
+             Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+             td.millisecond, td.microsecond, td.nanosecond);
+    len_general = strlen(str_general);
+    str_general = realloc(str_general, len_general+1);
+    return str_general;
+}
+
+double Time_From_Boot(Time_Param tp)
+{
+    return tp.counter * 1e-9;
 }

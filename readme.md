@@ -21,7 +21,7 @@ ctest
 cmake --install .
 ```
 
-Dudring `cmake ..`, you can add `"-DTIME_LIB_STANDARD=C Standard"` (default) option. `C Standard` could be replaced by `Windows`, `Windows Kernel` and `Linux`, relied on your platform. The time precision via `C Standard` will be less than the other options.
+Dudring `cmake ..`, you can add `"-DTIME_LIB_STANDARD=C Standard"` (default) option. `C Standard` could be replaced by `Windows`, `Windows Kernel`, `Linux` and 'MacOS', relied on your platform. The time precision via `C Standard` will be less than the other options.
 
 Usage
 ---
@@ -55,7 +55,7 @@ Return `true` if the time is correctly accquired from the system.
 # time difference
 
 ```C
-double Time_Difference_Second(Time_Param tp1, Time_Param tp2);
+double Time_Difference(Time_Param tp1, Time_Param tp2);
 ```
 
 Return the time difference between `tp1` (later) and `tp2` (earlier) in second.

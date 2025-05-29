@@ -1,42 +1,117 @@
 /* coding: utf-8 */
-#include"time_windows.h"
+#include"time_unified.h"
 #include<stdio.h>
-#include<stdint.h>
 #include<stdlib.h>
 #include<string.h>
+#include<errno.h>
+#include<time.h>
+#include<windows.h>
 
 static char *Month[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 static char *Week[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
 bool Get_Time(Time_Param *tp)
 {
-    bool FT_bool = GetSystemTimeAsFileTime(&tp->filetime);
-    return FT_bool;
+    uint64_t sec_scale = 1e7, filetime_int;
+    FILETIME filetime;
+    LARGE_INTEGER counter;
+    bool flag_counter_res;
+    GetSystemTimeAsFileTime(&filetime);
+    filetime_int = ((uint64_t)filetime.dwHighDateTime << 32) | filetime.dwLowDateTime;
+    tp->second = filetime_int / sec_scale;
+    tp->nanosecond = (filetime_int % sec_scale) * 100;
+    flag_counter_res = QueryPerformanceCounter(&counter);
+    tp->counter = counter.QuadPart;
+    return flag_counter_res;
 }
 
-double Time_Difference_Second(Time_Param tp1, Time_Param tp2)
+Time_Detail Get_Time_Detail(Time_Param tp)
 {
-    uint64_t t1, t2;
-    double time_diff;
-    t1 = ((uint64_t)tp1.filetime.dwHighDateTime << 32) | tp1.filetime.dwLowDateTime;
-    t2 = ((uint64_t)tp2.filetime.dwHighDateTime << 32) | tp2.filetime.dwLowDateTime;
-    time_diff = (t1 >= t2) ? (t1 - t2) / 1.e7 : (t2 - t1) / -1.e7;
-    return time_diff;
+    Time_Detail td;
+    struct tm local_tm;
+    errno_t err_local;
+    err_local = _localtime64_s(&local_tm, &tp.second);
+    td.year = local_tm.tm_year + 1900;
+    td.month = local_tm.tm_mon;
+    td.day = local_tm.tm_mday;
+    td.weekday = local_tm.tm_wday;
+    td.hour = local_tm.tm_hour;
+    td.minute = local_tm.tm_min;
+    td.second = local_tm.tm_sec;
+    td.year_day = local_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
+Time_Detail Get_Time_Detail_UTC(Time_Param tp)
+{
+    Time_Detail td;
+    struct tm utc_tm;
+    errno_t err_utc;
+    err_utc = _gmtime64_s(&utc_tm, &tp.second);
+    td.year = utc_tm.tm_year + 1900;
+    td.month = utc_tm.tm_mon;
+    td.day = utc_tm.tm_mday;
+    td.weekday = utc_tm.tm_wday;
+    td.hour = utc_tm.tm_hour;
+    td.minute = utc_tm.tm_min;
+    td.second = utc_tm.tm_sec;
+    td.year_day = utc_tm.tm_yday;
+    td.millisecond = (tp.nanosecond/1000000);
+    td.microsecond = (tp.nanosecond/1000)%1000;
+    td.nanosecond = tp.nanosecond%1000;
+    return td;
+}
+
+double Time_Difference(Time_Param t1, Time_Param t2)
+{
+    double sec, nsec;
+    sec = t1.second - t2.second;
+    nsec = t1.nanosecond - t2.nanosecond;
+    return sec + nsec * 1.e-9;
 }
 
 char *Time_String(Time_Param tp)
 {
-    SYSTEMTIME utct, loct; /* utc time, local time */
-    uint32_t tp_low=tp.filetime.dwLowDateTime, micro_sec, nano_sec;
-    char *str_general=(char*)malloc(100);
-    FileTimeToSystemTime(&tp.filetime, &utct);
-    SystemTimeToTzSpecificLocalTime(NULL, &utct, &loct);
-    micro_sec = (tp_low/10)%1000;
-    nano_sec = (tp_low%10)*100;
-    sprintf(str_general, "%s %s %2d %2d:%2d:%2d %d - %3d ms | %3d us | %3d ns",
-            Week[loct.wDayOfWeek-1], Month[loct.wMonth-1], loct.wDay, loct.wHour, loct.wMinute, loct.wSecond, loct.wYear, loct.wMilliseconds,
-            micro_sec, nano_sec);
-    size_t len = strlen(str_general);
-    str_general = realloc(str_general, len+1);
+    Time_Detail td = Get_Time_Detail(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    int flag_string_res;
+    flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
+                                Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                td.millisecond, td.microsecond, td.nanosecond);
+    /*if (flag_string_res == -1){
+        code ...
+    }*/
+    len_general = strlen(str_general);
+    str_general = realloc(str_general, len_general+1);
     return str_general;
+}
+
+char *Time_String_UTC(Time_Param tp)
+{
+    Time_Detail td = Get_Time_Detail_UTC(tp);
+    char *str_general=(char*)malloc(time_unified_buffer_size);
+    size_t len_general;
+    int flag_string_res;
+    flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
+                                Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                td.millisecond, td.microsecond, td.nanosecond);
+    /*if (flag_string_res == -1){
+        code ...
+    }*/
+    len_general = strlen(str_general);
+    str_general = realloc(str_general, len_general+1);
+    return str_general;
+}
+
+double Time_From_Boot(Time_Param tp)
+{
+    double t;
+    LARGE_INTEGER time_frequecy;
+    QueryPerformanceFrequency(&time_frequecy);
+    t = (double)tp.counter / time_frequecy.QuadPart;
+    return t;
 }
