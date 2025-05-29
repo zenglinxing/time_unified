@@ -4,6 +4,7 @@
 
 #include<stdbool.h>
 #include<stdint.h>
+#include<stddef.h>
 
 static size_t time_unified_buffer_size = 100;
 /* weekday month monthday hour:min:sec year - ms | us | ns */
