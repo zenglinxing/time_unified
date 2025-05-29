@@ -23,7 +23,7 @@ bool Get_Time(Time_Param *tp)
     return flag_counter_res;
 }
 
-double Time_Difference_Second(Time_Param t1, Time_Param t2)
+double Time_Difference(Time_Param t1, Time_Param t2)
 {
     double sec, nsec;
     sec = t1.second - t2.second;

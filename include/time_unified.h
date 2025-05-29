@@ -13,7 +13,7 @@ typedef struct{
 
 bool Get_Time(Time_Param *tp);
 
-double Time_Difference_Second(Time_Param t1, Time_Param t2);
+double Time_Difference(Time_Param later, Time_Param earlier);
 
 char *Time_String(Time_Param tp);
 
