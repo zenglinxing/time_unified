@@ -16,6 +16,7 @@ todo
 √ change & unify the definition of Time_Param - second, nanosecond, counter
 √ switch C Standard to C11 - abort the compability on older C standard.
 √ add new func: Time_From_Boot - elapsed time since the boot of the system
-provide UTC time, include Time_String_UTC
-add new type: Time_Detail - about the year -> nanosecond info.
-add new func: Get_Time_Detail, Get_Time_Detail_UTC
+√ provide UTC time, include Time_String_UTC
+√ add new type: Time_Detail - about the year -> nanosecond info.
+√ add new func: Get_Time_Detail, Get_Time_Detail_UTC
+√ add support for MacOS
