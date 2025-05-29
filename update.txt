@@ -1,0 +1,21 @@
+0.0.0
+first version
+Only provides Get_Time and Time_Difference_Second
+
+0.1.0
+add Time_String, to give string of time detail
+remove counter in Time_Param
+since this version, support for Windows Kernel may be temporarily deprecated
+
+0.1.1
+fix the problem of building on Linux
+
+todo
+0.2.0
+√ add clock counter in Time_Param
+√ change & unify the definition of Time_Param - second, nanosecond, counter
+√ switch C Standard to C11 - abort the compability on older C standard.
+add new func: Time_System_Boot - elapsed time since the boot of the system
+provide UTC time, include Time_String_UTC
+add new type: Time_Detail - about the year -> nanosecond info.
+add new func: Get_Time_Detail, Get_Time_Detail_UTC
