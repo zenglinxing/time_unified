@@ -10,13 +10,16 @@ since this version, support for Windows Kernel may be temporarily deprecated
 0.1.1
 fix the problem of building on Linux
 
-todo
 0.2.0
-√ add clock counter in Time_Param
-√ change & unify the definition of Time_Param - second, nanosecond, counter
-√ switch C Standard to C11 - abort the compability on older C standard.
-√ add new func: Time_From_Boot - elapsed time since the boot of the system
-√ provide UTC time, include Time_String_UTC
-√ add new type: Time_Detail - about the year -> nanosecond info.
-√ add new func: Get_Time_Detail, Get_Time_Detail_UTC
-√ add support for MacOS
+add clock counter in Time_Param
+change & unify the definition of Time_Param - second, nanosecond, counter
+switch C Standard to C11 - abort the compability on older C standard.
+add new func: Time_From_Boot - elapsed time since the boot of the system
+provide UTC time, include Time_String_UTC
+add new type: Time_Detail - about the year -> nanosecond info.
+add new func: Get_Time_Detail, Get_Time_Detail_UTC
+add support for MacOS
+
+todo
+0.3.0
+sleep func
