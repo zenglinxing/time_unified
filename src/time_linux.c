@@ -7,11 +7,14 @@
 
 bool Get_Time(Time_Param *tp)
 {
-    struct timespec ts;
-    int clock_func_res = clock_gettime(CLOCK_REALTIME, &ts);
+    uint64_t sec_scale = 1e9;
+    struct timespec ts, ts_counter;
+    int clock_func_res1, clock_func_res2;
+    clock_func_res1 = clock_gettime(CLOCK_REALTIME, &ts)
     tp->second = ts.tv_sec;
     tp->nanosecond = ts.tv_nsec;
-    tp->counter = clock();
+    clock_func_res2 = clock_gettime(CLOCK_BOOTTIME, &ts_counter);
+    tp->counter = ts_counter.tv_nsec + ts_counter.tv_sec * sec_scale;
     return clock_func_res == 0;
 }
 
@@ -25,7 +28,6 @@ double Time_Difference_Second(Time_Param t1, Time_Param t2)
 
 char *Time_String(Time_Param tp)
 {
-    struct tm tm_info;
     char str_pre[100], *str_general=(char*)malloc(100);
     size_t len_pre, len_general;
     uint64_t ms, us, ns;
@@ -39,4 +41,9 @@ char *Time_String(Time_Param tp)
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);
     return str_general;
+}
+
+double Time_From_Boot(Time_Param tp)
+{
+    return tp.counter * 1e-9;
 }

@@ -49,3 +49,12 @@ char *Time_String(Time_Param tp)
     str_general = realloc(str_general, len+1);
     return str_general;
 }
+
+double Time_From_Boot(Time_Param tp)
+{
+    double t;
+    LARGE_INTEGER time_frequecy;
+    QueryPerformanceFrequency(&time_frequecy);
+    t = (double)tp.counter / time_frequecy.QuadPart;
+    return t;
+}

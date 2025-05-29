@@ -17,4 +17,6 @@ double Time_Difference_Second(Time_Param t1, Time_Param t2);
 
 char *Time_String(Time_Param tp);
 
+double Time_From_Boot(Time_Param tp);
+
 #endif /* _TIME_UNIFIED_H */

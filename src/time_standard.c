@@ -8,10 +8,12 @@
 bool Get_Time(Time_Param *tp)
 {
     struct timespec ts;
+    clock_t ct;
     timespec_get(&ts, TIME_UTC);
     tp->second = ts.tv_sec;
     tp->nanosecond = ts.tv_nsec;
-    tp->counter = clock();
+    ct = clock();
+    tp->counter = ct;
     return true;
 }
 
@@ -40,4 +42,10 @@ char *Time_String(Time_Param tp)
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);
     return str_general;
+}
+
+double Time_From_Boot(Time_Param tp)
+{
+    double t = tp.counter;
+    return t / CLOCKS_PER_SEC;
 }

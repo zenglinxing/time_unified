@@ -6,23 +6,26 @@ project(time_unified
 enable_language(C)
 
 #option(ENABLE_TIME_STANDARD "Use C standard time library, with less precision")
-set(TIME_LIB_STANDARD "C Standard" CACHE STRING "Time library source, may be C standard or system-depedent.")
-set_property(CACHE TIME_LIB_STANDARD PROPERTY STRINGS
+set(TIME_UNIFIED_STANDARD "C Standard" CACHE STRING "Choose your OS for optimized performance.")
+set_property(CACHE TIME_UNIFIED_STANDARD PROPERTY STRINGS
              "C Standard"
              "Windows"
              "Windows Kernel"
-             "Linux")
+             "Linux"
+             "MacOS")
 
-if (TIME_LIB_STANDARD STREQUAL "C Standard")
+if (TIME_UNIFIED_STANDARD STREQUAL "C Standard")
     set(TIME_UNIFIED_SRC_LIST src/time_standard.c)
-elseif(TIME_LIB_STANDARD STREQUAL "Windows")
+elseif(TIME_UNIFIED_STANDARD STREQUAL "Windows")
     set(TIME_UNIFIED_SRC_LIST src/time_windows.c)
-elseif(TIME_LIB_STANDARD STREQUAL "Windows Kernel")
+elseif(TIME_UNIFIED_STANDARD STREQUAL "Windows Kernel")
     set(TIME_UNIFIED_SRC_LIST src/time_windows_kernel.c)
-elseif(TIME_LIB_STANDARD STREQUAL "Linux")
+elseif(TIME_UNIFIED_STANDARD STREQUAL "Linux")
     set(TIME_UNIFIED_SRC_LIST src/time_linux.c)
+elseif(TIME_UNIFIED_STANDARD STREQUAL "MacOS")
+    set(TIME_UNIFIED_SRC_LIST src/time_mac.c)
 else()
-    message(FATAL_ERROR "No matched TIME_LIB_STANDARD: " TIME_LIB_STANDARD)
+    message(FATAL_ERROR "No matched TIME_UNIFIED_STANDARD: " TIME_UNIFIED_STANDARD)
 endif()
 
 add_library(time_unified STATIC ${TIME_UNIFIED_SRC_LIST})
