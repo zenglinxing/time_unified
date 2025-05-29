@@ -3,3 +3,4 @@ build*/
 #include/time_unified.h
 time_unifiedConfig.cmake
 test-find/
+.DS_Store/
