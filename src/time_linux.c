@@ -97,3 +97,13 @@ double Time_From_Boot(Time_Param tp)
 {
     return tp.counter * 1e-9;
 }
+
+void Time_Sleep(double sleep_second)
+{
+    if (sleep_second <= 0) return;
+    struct timespec ts;
+    int ret;
+    ts.tv_sec = sleep_second;
+    ts.tv_nsec = (sleep_second - ts.tv_sec) * 1e9;
+    ret = nanosleep(&ts, NULL);
+}

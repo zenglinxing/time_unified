@@ -36,4 +36,6 @@ char *Time_String_UTC(Time_Param tp);
 
 double Time_From_Boot(Time_Param tp);
 
+void Time_Sleep(double sleep_second);
+
 #endif /* _TIME_UNIFIED_H */

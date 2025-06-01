@@ -9,3 +9,7 @@ target_link_libraries(test-time-unified-2 PUBLIC time_unified)
 add_executable(test-time-unified-3 test3.c)
 target_include_directories(test-time-unified-3 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include)
 target_link_libraries(test-time-unified-3 PUBLIC time_unified)
+
+add_executable(test-time-unified-4 test4.c)
+target_include_directories(test-time-unified-4 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+target_link_libraries(test-time-unified-4 PUBLIC time_unified)

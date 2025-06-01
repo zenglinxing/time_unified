@@ -99,3 +99,14 @@ double Time_From_Boot(Time_Param tp)
     double t = tp.counter;
     return t / CLOCKS_PER_SEC;
 }
+
+void Time_Sleep(double sleep_second)
+{
+    if (sleep_second <= 0) return;
+    clock_t ck_now = clock(), ck_end, ck_diff;
+    uint64_t sleep_clock = sleep_second * CLOCKS_PER_SEC;
+    do{
+        ck_end = clock();
+        ck_diff = ck_end - ck_now;
+    }while (ck_diff < sleep_clock);
+}

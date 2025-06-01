@@ -115,3 +115,10 @@ double Time_From_Boot(Time_Param tp)
     t = (double)tp.counter / time_frequecy.QuadPart;
     return t;
 }
+
+void Time_Sleep(double sleep_second)
+{
+    if (sleep_second <= 0) return;
+    DWORD sleep_ms = sleep_second * 1000;
+    Sleep(sleep_ms);
+}
