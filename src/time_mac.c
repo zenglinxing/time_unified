@@ -7,7 +7,7 @@
 #include<time.h>
 
 static char *Month[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-static char *Week[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+static char *Week[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
 
 bool Get_Time(Time_Param *tp)
 {
@@ -74,7 +74,7 @@ char *Time_String(Time_Param tp)
     char *str_general=(char*)malloc(time_unified_buffer_size);
     size_t len_general;
     snprintf(str_general, time_unified_buffer_size, time_unified_time_string_format,
-             Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+             Week[td.weekday], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
              td.millisecond, td.microsecond, td.nanosecond);
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);
@@ -87,7 +87,7 @@ char *Time_String_UTC(Time_Param tp)
     char *str_general=(char*)malloc(time_unified_buffer_size);
     size_t len_general;
     snprintf(str_general, time_unified_buffer_size, time_unified_time_string_format,
-             Week[td.weekday-1], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+             Week[td.weekday], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
              td.millisecond, td.microsecond, td.nanosecond);
     len_general = strlen(str_general);
     str_general = realloc(str_general, len_general+1);

@@ -20,5 +20,6 @@ add new type: Time_Detail - about the year -> nanosecond info.
 add new func: Get_Time_Detail, Get_Time_Detail_UTC
 add support for MacOS
 
+todo
 0.3.0
 sleep func
