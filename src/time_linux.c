@@ -35,7 +35,7 @@ Time_Detail Get_Time_Detail(Time_Param tp)
     td.second = local_tm.tm_sec;
     td.year_day = local_tm.tm_yday;
     td.is_dst = local_tm.tm_isdst;
-    td.is_dst = utc_tm.tm_isdst;
+    td.is_dst = local_tm.tm_isdst;
     td.millisecond = (tp.nanosecond/1000000);
     td.microsecond = (tp.nanosecond/1000)%1000;
     td.nanosecond = tp.nanosecond%1000;
@@ -125,7 +125,7 @@ Time_Param Make_Time(Time_Detail td)
     local_tm.tm_sec = td.second;
     local_tm.tm_yday = td.year_day;
     local_tm.tm_isdst = td.is_dst;
-    tp.second = mktime64(&local_tm);
+    tp.second = mktime(&local_tm);
     tp.nanosecond = td.millisecond*1000000 + td.microsecond*1000 + td.nanosecond;
     tp.counter = td.counter;
     return tp;
