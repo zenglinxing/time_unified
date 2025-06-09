@@ -19,7 +19,9 @@ typedef struct{
 typedef struct{
     int8_t month, day, weekday, hour, minute, second;
     int16_t millisecond, microsecond, nanosecond, year_day;
+    int is_dst;
     int64_t year;
+    uint64_t counter;
 } Time_Detail;
 
 bool Get_Time(Time_Param *tp);
@@ -37,5 +39,7 @@ char *Time_String_UTC(Time_Param tp);
 double Time_From_Boot(Time_Param tp);
 
 void Time_Sleep(double sleep_second);
+
+Time_Param Make_Time(Time_Detail td);
 
 #endif /* _TIME_UNIFIED_H */

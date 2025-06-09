@@ -20,6 +20,13 @@ add new type: Time_Detail - about the year -> nanosecond info.
 add new func: Get_Time_Detail, Get_Time_Detail_UTC
 add support for MacOS
 
-todo
 0.3.0
 sleep func
+
+0.3.1
+fix: weekday from 0-6, Sun-Sat
+
+0.4.0
+feat: Make_Time
+feat: is_dst in Time_Detail
+feat: counter in Time_Detail

@@ -34,9 +34,11 @@ Time_Detail Get_Time_Detail(Time_Param tp)
     td.minute = local_tm.tm_min;
     td.second = local_tm.tm_sec;
     td.year_day = local_tm.tm_yday;
+    td.is_dst = local_tm.tm_isdst;
     td.millisecond = (tp.nanosecond/1000000);
     td.microsecond = (tp.nanosecond/1000)%1000;
     td.nanosecond = tp.nanosecond%1000;
+    td.counter = tp.counter;
     return td;
 }
 
@@ -54,9 +56,11 @@ Time_Detail Get_Time_Detail_UTC(Time_Param tp)
     td.minute = utc_tm.tm_min;
     td.second = utc_tm.tm_sec;
     td.year_day = utc_tm.tm_yday;
+    td.is_dst = utc_tm.tm_isdst;
     td.millisecond = (tp.nanosecond/1000000);
     td.microsecond = (tp.nanosecond/1000)%1000;
     td.nanosecond = tp.nanosecond%1000;
+    td.counter = tp.counter;
     return td;
 }
 
@@ -109,4 +113,23 @@ void Time_Sleep(double sleep_second)
         ck_end = clock();
         ck_diff = ck_end - ck_now;
     }while (ck_diff < sleep_clock);
+}
+
+Time_Param Make_Time(Time_Detail td)
+{
+    struct tm local_tm;
+    Time_Param tp;
+    local_tm.tm_year = td.year - 1900;
+    local_tm.tm_mon = td.month;
+    local_tm.tm_mday = td.day;
+    local_tm.tm_wday = td.weekday;
+    local_tm.tm_hour = td.hour;
+    local_tm.tm_min = td.minute;
+    local_tm.tm_sec = td.second;
+    local_tm.tm_yday = td.year_day;
+    local_tm.tm_isdst = td.is_dst;
+    tp.second = mktime(&local_tm);
+    tp.nanosecond = td.millisecond*1000000 + td.microsecond*1000 + td.nanosecond;
+    tp.counter = td.counter;
+    return tp;
 }
