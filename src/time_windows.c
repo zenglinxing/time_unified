@@ -9,6 +9,7 @@
 
 static char *Month[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 static char *Week[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+static int64_t bias_1600_1970 = (369*365 + 369/4-3)*24LL*3600;
 
 bool Get_Time(Time_Param *tp)
 {
@@ -30,7 +31,8 @@ Time_Detail Get_Time_Detail(Time_Param tp)
     Time_Detail td;
     struct tm local_tm;
     errno_t err_local;
-    err_local = _localtime64_s(&local_tm, &tp.second);
+    __time64_t tp_sec = tp.second - bias_1600_1970;
+    err_local = _localtime64_s(&local_tm, &tp_sec);
     td.year = local_tm.tm_year + 1900;
     td.month = local_tm.tm_mon;
     td.day = local_tm.tm_mday;
@@ -52,7 +54,8 @@ Time_Detail Get_Time_Detail_UTC(Time_Param tp)
     Time_Detail td;
     struct tm utc_tm;
     errno_t err_utc;
-    err_utc = _gmtime64_s(&utc_tm, &tp.second);
+    __time64_t tp_sec = tp.second - bias_1600_1970;
+    err_utc = _gmtime64_s(&utc_tm, &tp_sec);
     td.year = utc_tm.tm_year + 1900;
     td.month = utc_tm.tm_mon;
     td.day = utc_tm.tm_mday;
@@ -84,7 +87,7 @@ char *Time_String(Time_Param tp)
     size_t len_general;
     int flag_string_res;
     flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
-                                Week[td.weekday], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                Week[td.weekday], Month[td.month], td.day, td.hour, td.minute, td.second, td.year,
                                 td.millisecond, td.microsecond, td.nanosecond);
     /*if (flag_string_res == -1){
         code ...
@@ -101,7 +104,7 @@ char *Time_String_UTC(Time_Param tp)
     size_t len_general;
     int flag_string_res;
     flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
-                                Week[td.weekday], Month[td.month-1], td.day, td.hour, td.minute, td.second, td.year,
+                                Week[td.weekday], Month[td.month], td.day, td.hour, td.minute, td.second, td.year,
                                 td.millisecond, td.microsecond, td.nanosecond);
     /*if (flag_string_res == -1){
         code ...
