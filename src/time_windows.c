@@ -19,7 +19,7 @@ bool Get_Time(Time_Param *tp)
     bool flag_counter_res;
     GetSystemTimeAsFileTime(&filetime);
     filetime_int = ((uint64_t)filetime.dwHighDateTime << 32) | filetime.dwLowDateTime;
-    tp->second = filetime_int / sec_scale;
+    tp->second = filetime_int / sec_scale - bias_1600_1970;
     tp->nanosecond = (filetime_int % sec_scale) * 100;
     flag_counter_res = QueryPerformanceCounter(&counter);
     tp->counter = counter.QuadPart;
@@ -31,7 +31,7 @@ Time_Detail Get_Time_Detail(Time_Param tp)
     Time_Detail td;
     struct tm local_tm;
     errno_t err_local;
-    __time64_t tp_sec = tp.second - bias_1600_1970;
+    __time64_t tp_sec = tp.second;
     err_local = _localtime64_s(&local_tm, &tp_sec);
     td.year = local_tm.tm_year + 1900;
     td.month = local_tm.tm_mon;
@@ -54,7 +54,7 @@ Time_Detail Get_Time_Detail_UTC(Time_Param tp)
     Time_Detail td;
     struct tm utc_tm;
     errno_t err_utc;
-    __time64_t tp_sec = tp.second - bias_1600_1970;
+    __time64_t tp_sec = tp.second;
     err_utc = _gmtime64_s(&utc_tm, &tp_sec);
     td.year = utc_tm.tm_year + 1900;
     td.month = utc_tm.tm_mon;
