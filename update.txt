@@ -30,3 +30,6 @@ fix: weekday from 0-6, Sun-Sat
 feat: Make_Time
 feat: is_dst in Time_Detail
 feat: counter in Time_Detail
+
+0.5.0
+change: time string -> year/month/monthday week hour:min:sec - ms us ns

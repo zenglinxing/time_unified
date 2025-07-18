@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(time_unified
-        VERSION 0.4.0)
+        VERSION 0.5.0)
 
 enable_language(C)
 
@@ -15,13 +15,13 @@ set_property(CACHE TIME_UNIFIED_STANDARD PROPERTY STRINGS
              "MacOS")
 
 if (TIME_UNIFIED_STANDARD STREQUAL "C Standard")
-    set(TIME_UNIFIED_SRC_LIST src/time_standard.c)
+    set(TIME_UNIFIED_SRC_LIST lib/time_standard.c)
 elseif(TIME_UNIFIED_STANDARD STREQUAL "Windows")
-    set(TIME_UNIFIED_SRC_LIST src/time_windows.c)
+    set(TIME_UNIFIED_SRC_LIST lib/time_windows.c)
 elseif(TIME_UNIFIED_STANDARD STREQUAL "Windows Kernel")
-    set(TIME_UNIFIED_SRC_LIST src/time_windows_kernel.c)
+    set(TIME_UNIFIED_SRC_LIST lib/time_windows_kernel.c)
 elseif(TIME_UNIFIED_STANDARD STREQUAL "Linux")
-    set(TIME_UNIFIED_SRC_LIST src/time_linux.c)
+    set(TIME_UNIFIED_SRC_LIST lib/time_linux.c)
 elseif(TIME_UNIFIED_STANDARD STREQUAL "MacOS")
     set(TIME_UNIFIED_SRC_LIST src/time_mac.c)
 else()
