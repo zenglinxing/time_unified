@@ -78,7 +78,7 @@ char *Time_String(Time_Param tp)
     char *str_general=(char*)malloc(time_unified_buffer_size);
     size_t len_general;
     sprintf(str_general, time_unified_time_string_format,
-            td.year, td.month, td.day, Week[td.weekday],
+            td.year, td.month+1, td.day, Week[td.weekday],
             td.hour, td.minute, td.second,
             td.millisecond, td.microsecond, td.nanosecond);
     len_general = strlen(str_general);
@@ -92,7 +92,7 @@ char *Time_String_UTC(Time_Param tp)
     char *str_general=(char*)malloc(time_unified_buffer_size);
     size_t len_general;
     sprintf(str_general, time_unified_time_string_format,
-            td.year, td.month, td.day, Week[td.weekday],
+            td.year, td.month+1, td.day, Week[td.weekday],
             td.hour, td.minute, td.second,
             td.millisecond, td.microsecond, td.nanosecond);
     len_general = strlen(str_general);

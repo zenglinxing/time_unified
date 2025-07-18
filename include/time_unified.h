@@ -8,7 +8,7 @@
 
 static size_t time_unified_buffer_size = 100;
 /* year/month/monthday weekday hour:min:sec - ms | us | ns */
-static char *time_unified_time_string_format = "%d/%02d/%02d %s %2d %02d:%02d:%02d - %3d ms | %3d us | %3d ns";
+static char *time_unified_time_string_format = "%d/%02d/%02d %s %02d:%02d:%02d - %3d ms | %3d us | %3d ns";
 
 typedef struct{
     int32_t nanosecond;

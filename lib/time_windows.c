@@ -87,7 +87,7 @@ char *Time_String(Time_Param tp)
     size_t len_general;
     int flag_string_res;
     flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
-                                td.year, td.month, td.day, Week[td.weekday],
+                                td.year, td.month+1, td.day, Week[td.weekday],
                                 td.hour, td.minute, td.second,
                                 td.millisecond, td.microsecond, td.nanosecond);
     /*if (flag_string_res == -1){
@@ -105,7 +105,7 @@ char *Time_String_UTC(Time_Param tp)
     size_t len_general;
     int flag_string_res;
     flag_string_res = sprintf_s(str_general, time_unified_buffer_size, time_unified_time_string_format,
-                                td.year, td.month, td.day, Week[td.weekday],
+                                td.year, td.month+1, td.day, Week[td.weekday],
                                 td.hour, td.minute, td.second,
                                 td.millisecond, td.microsecond, td.nanosecond);
     /*if (flag_string_res == -1){
