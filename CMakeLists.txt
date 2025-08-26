@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(time_unified
-        VERSION 0.6.0)
+        VERSION 0.6.1)
 
 enable_language(C)
 
