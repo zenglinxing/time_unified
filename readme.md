@@ -23,6 +23,8 @@ cmake --install .
 
 Dudring `cmake ..`, you can add `"-DTIME_LIB_STANDARD=C Standard"` (default) option. `C Standard` could be replaced by `Windows`, `Windows Kernel`, `Linux` and 'MacOS', relied on your platform. The time precision via `C Standard` will be less than the other options.
 
+If wanna Fortran Interface, add `-DENABLE_FORTRAN=ON` option.
+
 Usage
 ---
 
