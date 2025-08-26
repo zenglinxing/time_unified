@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(time_unified
-        VERSION 0.5.0)
+        VERSION 0.6.0)
 
 enable_language(C)
 
@@ -28,7 +28,13 @@ else()
     message(FATAL_ERROR "No matched TIME_UNIFIED_STANDARD: " TIME_UNIFIED_STANDARD)
 endif()
 
-add_library(time_unified STATIC ${TIME_UNIFIED_SRC_LIST})
+option(ENABLE_FORTRAN "enable fortran interface" OFF)
+if (ENABLE_FORTRAN)
+    enable_language(Fortran)
+    set(TIME_UNIFIED_FORTRAN_SRC lib/time_unified.f90)
+endif ()
+
+add_library(time_unified STATIC ${TIME_UNIFIED_SRC_LIST} ${TIME_UNIFIED_FORTRAN_SRC})
 target_include_directories(time_unified PUBLIC
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/include>)
 #target_compile_definitions(time_unified PUBLIC -O3)

@@ -4,3 +4,4 @@ build*/
 time_unifiedConfig.cmake
 test-find/
 .DS_Store/
+lib/*.mod
