@@ -1,9 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(time_unified
-        VERSION 0.6.1)
-
-enable_language(C)
+        LANGUAGES C
+        VERSION 0.6.2)
 
 #option(ENABLE_TIME_STANDARD "Use C standard time library, with less precision")
 set(TIME_UNIFIED_STANDARD "C Standard" CACHE STRING "Choose your OS for optimized performance.")
@@ -13,6 +12,10 @@ set_property(CACHE TIME_UNIFIED_STANDARD PROPERTY STRINGS
              "Windows Kernel"
              "Linux"
              "MacOS")
+
+set(CMAKE_Fortran_MODULE_DIRECTORY "${CMAKE_BINARY_DIR}/fortran-modules")
+file(MAKE_DIRECTORY ${CMAKE_Fortran_MODULE_DIRECTORY})
+include_directories(${CMAKE_Fortran_MODULE_DIRECTORY})
 
 if (TIME_UNIFIED_STANDARD STREQUAL "C Standard")
     set(TIME_UNIFIED_SRC_LIST lib/time_standard.c)
@@ -47,11 +50,14 @@ install(TARGETS time_unified
         EXPORT ${PROJECT_NAME}Targets
         LIBRARY DESTINATION lib)
 install(FILES include/time_unified.h
-        DESTINATION include/
-        RENAME time_unified.h)
+        DESTINATION include/)
 install(EXPORT ${PROJECT_NAME}Targets
         FILE ${PROJECT_NAME}Targets.cmake
         DESTINATION lib/cmake/time_unified)
+if (ENABLE_FORTRAN)
+    install(FILES ${CMAKE_BINARY_DIR}/fortran-modules/time_unified.mod
+            DESTINATION include/)
+endif ()
 
 # Generate Config.cmake
 set(INCLUDE_DIRS include)
